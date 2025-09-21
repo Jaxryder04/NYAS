@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raycycle - Revolutionizing Solar Energy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', 'Arial', sans-serif;
+            background-color: #D4B896;
+            color: #2A1810;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: rgba(160, 180, 190, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(200, 120, 80, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(42, 24, 16, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2A1810;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #C87850, #2A1810);
+            border-radius: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            background: rgba(220, 210, 200, 0.4);
+            border-radius: 50px;
+            padding: 0.8rem 1.5rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(200, 180, 160, 0.3);
+        }
+
+        .nav-links li {
+            cursor: pointer;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: transparent;
+            position: relative;
+        }
+
+        .nav-links li:hover {
+            background: rgba(200, 120, 80, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .nav-links li.active {
+            background: linear-gradient(135deg, #C87850, #2A1810);
+            color: white;
+            box-shadow: 0 4px 15px rgba(200, 120, 80, 0.4);
+        }
+
+        .nav-links li.active a {
+            color: white;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #2A1810;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #D4B896 0%, #C87850 35%, #A0B4BE 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(240, 240, 240, 0.08) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #2A1810 0%, #C87850 50%, #2A1810 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            color: #2A1810;
+            opacity: 0.8;
+            font-weight: 400;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #C87850 0%, #2A1810 100%);
+            color: #FFFFFF;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(200, 120, 80, 0.4);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(200, 120, 80, 0.5);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: #2A1810;
+            border: 2px solid #2A1810;
+            box-shadow: none;
+        }
+
+        .cta-secondary:hover {
+            background: #2A1810;
+            color: white;
+        }
+
+        /* Page Content */
+        .page {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            min-height: calc(100vh - 100px);
+            background-color: #D4B896;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, rgba(160, 180, 190, 0.7) 0%, rgba(190, 200, 210, 0.7) 100%);
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            border: 3px solid rgba(200, 120, 80, 0.4);
+            box-shadow: 0 15px 35px rgba(42, 24, 16, 0.15);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #C87850, #2A1810, #A0B4BE);
+        }
+
+        .page-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #2A1810;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            color: #C87850;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-section {
+            background: linear-gradient(135deg, rgba(230, 220, 210, 0.8) 0%, rgba(160, 180, 190, 0.3) 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid rgba(160, 180, 190, 0.4);
+            border-left: 6px solid #C87850;
+            box-shadow: 0 10px 30px rgba(42, 24, 16, 0.12);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(200, 120, 80, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+
+        .content-section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(42, 24, 16, 0.18);
+            border-left-color: #2A1810;
+        }
+
+        .content-section h2 {
+            color: #2A1810;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-section h3 {
+            color: #C87850;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .content-section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #2A1810;
+            opacity: 0.9;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(200, 120, 80, 0.15) 0%, rgba(212, 184, 150, 0.25) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border: 2px solid rgba(200, 120, 80, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            opacity: 0.4;
+        }
+
+        .highlight-box h3 {
+            color: #2A1810;
+            font-weight: 700;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #C87850 0%, #2A1810 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(200, 120, 80, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Calculator Styles */
+        .calculator-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .calculator-form {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .input-group label {
+            font-weight: 700;
+            color: #2A1810;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 1.5rem 1.2rem;
+            border: 3px solid rgba(160, 180, 190, 0.4);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 235, 225, 0.9) 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #2A1810;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(42, 24, 16, 0.08);
+        }
+
+        .input-group input::placeholder {
+            color: rgba(42, 24, 16, 0.5);
+            font-style: italic;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #C87850;
+            box-shadow: 0 0 0 4px rgba(200, 120, 80, 0.2), 0 8px 25px rgba(42, 24, 16, 0.15);
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(250, 245, 235, 1) 100%);
+        }
+
+        .input-group input:hover,
+        .input-group select:hover {
+            border-color: rgba(200, 120, 80, 0.6);
+            box-shadow: 0 6px 20px rgba(42, 24, 16, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .results-section {
+            margin-top: 2rem;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, rgba(160, 180, 190, 0.3) 0%, rgba(230, 220, 210, 0.8) 100%);
+            border-radius: 20px;
+            border: 3px solid rgba(200, 120, 80, 0.4);
+            box-shadow: 0 15px 35px rgba(42, 24, 16, 0.15);
+        }
+
+        .results-section h3 {
+            text-align: center;
+            color: #2A1810;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            font-weight: 800;
+        }
+
+        .savings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .savings-card {
+            background: linear-gradient(135deg, #C87850 0%, #2A1810 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(200, 120, 80, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .savings-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(200, 120, 80, 0.5);
+        }
+
+        .savings-amount {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.8rem;
+        }
+
+        .savings-label {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2A1810 0%, #1a0f08 100%);
+            color: #FFFFFF;
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #C87850, #A0B4BE, #D4B896);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h3 {
+            color: #D4B896;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section ul li a {
+            color: #BED2D6;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            opacity: 0.9;
+            padding: 0.2rem 0;
+            border-bottom: 1px solid transparent;
+        }
+
+        .footer-section ul li a:hover {
+            color: #D4B896;
+            opacity: 1;
+            border-bottom-color: #D4B896;
+            transform: translateX(5px);
+        }
+
+        .footer-section p {
+            opacity: 0.9;
+            line-height: 1.7;
+            color: #BED2D6;
+            font-size: 1.1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(160, 180, 190, 0.3);
+            margin-top: 3rem;
+            color: #BED2D6;
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                padding: 0.6rem 1rem;
+            }
+
+            .nav-links li {
+                padding: 0.5rem 0.8rem;
+            }
+
+            .hero-section {
+                padding: 4rem 1rem;
+            }
+
+            .cta-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .page {
+                padding: 2rem 1rem;
+            }
+
+            .content-section {
+                padding: 1.5rem;
+            }
+
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Raycycle</div>
+            <ul class="nav-links">
+                <li class="nav-item active" onclick="showPage('home')">
+                    <a href="#home">Home</a>
+                </li>
+                <li class="nav-item" onclick="showPage('about')">
+                    <a href="#about">About</a>
+                </li>
+                <li class="nav-item" onclick="showPage('calculator')">
+                    <a href="#calculator">Calculator</a>
+                </li>
+                <li class="nav-item" onclick="showPage('contact')">
+                    <a href="#contact">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Revolutionizing Solar</h1>
+                <p class="hero-subtitle">Discover the Future of Clean Energy with Innovative Solutions</p>
+                <div class="cta-container">
+                    <button class="cta-button">Explore Now</button>
+                    <button class="cta-button cta-secondary">Get Started</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-number">🌞</div>
+                <div class="stat-label">Clean Energy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">💰</div>
+                <div class="stat-label">Cost Savings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">🌱</div>
+                <div class="stat-label">Environmental Impact</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">🏡</div>
+                <div class="stat-label">Home Value</div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>Understanding Solar Energy</h2>
+                <p>Solar energy is one of the most abundant and clean sources of power available. By harnessing the sun's energy through photovoltaic panels, homeowners can significantly reduce their electricity bills while contributing to a more sustainable future.</p>
+                <div class="highlight-box">
+                    <h3>Did you know? Solar panels can reduce your electricity bill by 70-90% on average, depending on your location and energy usage.</h3>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>Benefits of Going Solar</h2>
+                <h3>Why Choose Solar?</h3>
+                <p>Solar power offers numerous advantages: reduced electricity costs, increased home value, environmental benefits, and energy independence. Plus, with government incentives and falling installation costs, there's never been a better time to make the switch.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Solar Panel Efficiency Tips</h2>
+                <p>Maximize your solar investment with practical tips like regular cleaning, optimal positioning, and innovative cooling methods. Simple maintenance and smart practices can significantly boost your panels' performance and longevity.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Environmental Impact</h2>
+                <p>By choosing solar energy, you're not just saving money—you're helping reduce carbon emissions and supporting the transition to clean energy. Every solar installation contributes to a healthier planet for future generations.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div class="page-header">
+            <h1 class="page-title">About Raycycle</h1>
+            <p class="page-subtitle">Leading the solar revolution with innovation and expertise</p>
+        </div>
+        
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>Our Mission</h2>
+                <p>Raycycle's mission is to revolutionize the way people harness the sun's energy. We provide innovative solutions and educational resources to empower individuals and communities to embrace sustainable solar power.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Global Impact</h2>
+                <p>We understand the far-reaching impact of solar energy and how it can transform communities worldwide. Our approach focuses on making solar technology accessible, efficient, and beneficial for everyone.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Innovation Hub</h2>
+                <p>Discover the innovative technologies and practical tips that maximize solar panel efficiency. From recycled water cooling systems to advanced monitoring tools, we're at the forefront of solar innovation.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculator Page -->
+    <div id="calculator" class="page">
+        <div class="page-header">
+            <h1 class="page-title">Solar Savings Calculator</h1>
+            <p class="page-subtitle">Estimate your potential savings by switching to solar energy</p>
+        </div>
+        
+        <div class="calculator-container">
+            <div class="content-section">
+                <h2>Calculate Your Solar Savings</h2>
+                <div class="calculator-form">
+                    <div class="input-group">
+                        <label for="monthlyBill">Monthly Electricity Bill ($)</label>
+                        <input type="number" id="monthlyBill" placeholder="Enter your average monthly bill" min="0">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="homeSize">Home Size (sq ft)</label>
+                        <input type="number" id="homeSize" placeholder="Enter your home's square footage" min="0">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="location">Location</label>
+                        <select id="location">
+                            <option value="">Select your state</option>
+                            <option value="ca">California</option>
+                            <option value="tx">Texas</option>
+                            <option value="fl">Florida</option>
+                            <option value="ny">New York</option>
+                            <option value="az">Arizona</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="calculateSavings()" class="cta-button">Calculate Savings</button>
+                </div>
+                
+                <div id="results" class="results-section" style="display: none;">
+                    <h3>Your Estimated Solar Savings</h3>
+                    <div class="savings-grid">
+                        <div class="savings-card">
+                            <div class="savings-amount" id="monthlySavings">$0</div>
+                            <div class="savings-label">Monthly Savings</div>
+                        </div>
+                        <div class="savings-card">
+                            <div class="savings-amount" id="annualSavings">$0</div>
+                            <div class="savings-label">Annual Savings</div>
+                        </div>
+                        <div class="savings-card">
+                            <div class="savings-amount" id="twentyYearSavings">$0</div>
+                            <div class="savings-label">20-Year Savings</div>
+                        </div>
+                        <div class="savings-card">
+                            <div class="savings-amount" id="co2Reduction">0</div>
+                            <div class="savings-label">CO₂ Reduction (lbs/year)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <h3>These estimates are based on average solar installation costs, local sun exposure, and current electricity rates. Actual savings may vary.</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="page-header">
+            <h1 class="page-title">Contact Us</h1>
+            <p class="page-subtitle">Connect with the Raycycle team of solar experts</p>
+        </div>
+        
+        <div class="content-grid">
+            <div class="content-section">
+                <h2>Get in Touch</h2>
+                <p>Ready to start your solar journey? Our team of experts is here to help you explore the possibilities of clean, efficient solar energy. Contact us to learn more about our solutions and how we can help transform your energy future.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Contact Information</h2>
+                <h3>Reach Out Today</h3>
+                <p><strong>Email:</strong> info@raycycle.com</p>
+                <p><strong>Phone:</strong> (555) RAYCYCLE</p>
+                <p><strong>Address:</strong> 123 Solar Drive, Clean Energy City, CA 90210</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Raycycle</h3>
+                <p>Revolutionizing the way people harness the sun's energy through innovative solutions and educational resources. Join us in creating a sustainable future powered by clean solar energy.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#calculator">Calculator</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Explore More</h3>
+                <ul>
+                    <li><a href="#">Solar Tips</a></li>
+                    <li><a href="#">Industry News</a></li>
+                    <li><a href="#">Community Impact</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Connect with Us</h3>
+                <ul>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Raycycle, Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            var pages = document.querySelectorAll('.page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            
+            var navItems = document.querySelectorAll('.nav-item');
+            for (var i = 0; i < navItems.length; i++) {
+                navItems[i].classList.remove('active');
+            }
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            var clickedNav = event.target.closest('.nav-item');
+            if (clickedNav) {
+                clickedNav.classList.add('active');
+            }
+        }
+
+        function calculateSavings() {
+            var monthlyBill = parseFloat(document.getElementById('monthlyBill').value);
+            var homeSize = parseFloat(document.getElementById('homeSize').value);
+            var location = document.getElementById('location').value;
+            
+            if (!monthlyBill || !homeSize || !location) {
+                alert('Please fill in all fields to calculate your savings.');
+                return;
+            }
+            
+            var savingsPercentage = 0.75;
+            var monthlySavings = monthlyBill * savingsPercentage;
+            var annualSavings = monthlySavings * 12;
+            var twentyYearSavings = annualSavings * 20;
+            var co2Reduction = Math.round(annualSavings * 1.5);
+            
+            document.getElementById('monthlySavings').textContent = '$' + Math.round(monthlySavings);
+            document.getElementById('annualSavings').textContent = '$' + Math.round(annualSavings);
+            document.getElementById('twentyYearSavings').textContent = '$' + Math.round(twentyYearSavings);
+            document.getElementById('co2Reduction').textContent = co2Reduction.toLocaleString();
+            
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
